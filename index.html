@@ -77,6 +77,10 @@
       .tab small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:1px;line-height:1.2}
       .tab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
       .tab.active small{color:color-mix(in srgb, var(--accent-ink) 72%, transparent)}
+      .tab .tab-check{display:none;font-weight:900;margin-right:4px}
+      .tab.active:not([data-filter="all"]) .tab-check{display:inline}
+      .tab.active:not([data-filter="all"]){box-shadow:inset 0 0 0 2px var(--accent-ink)}
+      .tabs-hint{font-size:12.5px;color:var(--muted);margin:-4px 2px 12px;line-height:1.55}
 
       /* importance filter */
       .imp-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 2px 12px}
@@ -146,7 +150,7 @@
       }
       .feedback-overlay.show{display:flex}
       .feedback-badge{
-        font-size:44px;font-weight:900;letter-spacing:.06em;padding:14px 34px;border-radius:16px;line-height:1.15;
+        font-size:26px;font-weight:900;letter-spacing:.12em;padding:6px 16px;border-radius:10px;line-height:1.15;
         border:3px solid currentColor;background:var(--surface);box-shadow:var(--shadow);
       }
       .feedback-overlay.ok{color:var(--accent)}
@@ -275,7 +279,7 @@
 
         .tabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;margin:10px 0;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
         .tabs::-webkit-scrollbar{display:none}
-        .tab{flex:0 0 auto;grid-column:auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:10px;font-size:13.5px;white-space:nowrap}
+        .tab{flex:0 0 auto;grid-column:auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;font-size:13.5px;white-space:nowrap}
         .tab small{display:inline;font-size:12.5px;margin-top:0;line-height:1.2}
         .tab .tab-name{display:none}
 
@@ -345,29 +349,30 @@
         <div class="source-note">出典：経営学 コンパクトサマリー1（ファイナンス 論点総まとめテキスト）2026年合格目標</div>
       </header>
 
-      <nav class="tabs" aria-label="章の切り替え">
-        <button class="tab" data-filter="ch1" type="button">第1章<small><span class="tab-name">コーポレートファイナンス · </span><span class="tab-count">56問</span></small></button>
-        <button class="tab" data-filter="ch2" type="button">第2章<small><span class="tab-name">インベストメント · </span><span class="tab-count">50問</span></small></button>
-        <button class="tab" data-filter="ch3" type="button">第3章<small><span class="tab-name">デリバティブ · </span><span class="tab-count">46問</span></small></button>
-        <button class="tab" data-filter="ch4" type="button">第4章<small><span class="tab-name">企業評価と財務分析 · </span><span class="tab-count">54問</span></small></button>
-        <button class="tab" data-filter="ch5" type="button">第5章<small><span class="tab-name">わが国の資金調達 · </span><span class="tab-count">31問</span></small></button>
-        <button class="tab" data-filter="ch6" type="button">第6章<small><span class="tab-name">運転資本管理 · </span><span class="tab-count">25問</span></small></button>
-        <button class="tab" data-filter="ch7" type="button">第7章<small><span class="tab-name">その他の論点 · </span><span class="tab-count">55問</span></small></button>
-        <button class="tab" data-filter="ch8" type="button">第8章<small><span class="tab-name">ファイナンス注意ポイント · </span><span class="tab-count">34問</span></small></button>
-        <button class="tab" data-filter="ch9" type="button">第9章<small><span class="tab-name">経営管理論 · </span><span class="tab-count">320問</span></small></button>
-        <button class="tab" data-filter="ch10" type="button">第10章<small><span class="tab-name">経営戦略論 · </span><span class="tab-count">500問</span></small></button>
-        <button class="tab" data-filter="ch11" type="button">第11章<small><span class="tab-name">経営組織論 · </span><span class="tab-count">206問</span></small></button>
-        <button class="tab" data-filter="ch12" type="button">第12章<small><span class="tab-name">技術経営 · </span><span class="tab-count">114問</span></small></button>
-        <button class="tab" data-filter="ch13" type="button">第13章<small><span class="tab-name">経営統制 · </span><span class="tab-count">146問</span></small></button>
-        <button class="tab" data-filter="ch14" type="button">第14章<small><span class="tab-name">竹内試験委員対策 · </span><span class="tab-count">154問</span></small></button>
-        <button class="tab" data-filter="ch15" type="button">第15章<small><span class="tab-name">河合試験委員対策 · </span><span class="tab-count">60問</span></small></button>
-        <button class="tab" data-filter="ch16" type="button">第16章<small><span class="tab-name">若林試験委員対策 · </span><span class="tab-count">20問</span></small></button>
-        <button class="tab" data-filter="ch17" type="button">第17章<small><span class="tab-name">勝又試験委員対策 · </span><span class="tab-count">355問</span></small></button>
-        <button class="tab" data-filter="ch18" type="button">第18章<small><span class="tab-name">経営管理提唱者一覧 · </span><span class="tab-count">342問</span></small></button>
-        <button class="tab" data-filter="ch19" type="button">第19章<small><span class="tab-name">西村試験委員対策 · </span><span class="tab-count">83問</span></small></button>
-        <button class="tab" data-filter="ch20" type="button">第20章<small><span class="tab-name">鈴木試験委員対策 · </span><span class="tab-count">160問</span></small></button>
-        <button class="tab active" data-filter="all" type="button">全章<small><span class="tab-name">第1章〜第20章 · </span><span class="tab-count">2,811問</span></small></button>
+      <nav class="tabs" aria-label="章の選択（複数選択可）">
+        <button class="tab" data-filter="ch1" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第1章<small><span class="tab-name">コーポレートファイナンス · </span><span class="tab-count">56問</span></small></button>
+        <button class="tab" data-filter="ch2" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第2章<small><span class="tab-name">インベストメント · </span><span class="tab-count">50問</span></small></button>
+        <button class="tab" data-filter="ch3" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第3章<small><span class="tab-name">デリバティブ · </span><span class="tab-count">46問</span></small></button>
+        <button class="tab" data-filter="ch4" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第4章<small><span class="tab-name">企業評価と財務分析 · </span><span class="tab-count">54問</span></small></button>
+        <button class="tab" data-filter="ch5" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第5章<small><span class="tab-name">わが国の資金調達 · </span><span class="tab-count">31問</span></small></button>
+        <button class="tab" data-filter="ch6" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第6章<small><span class="tab-name">運転資本管理 · </span><span class="tab-count">25問</span></small></button>
+        <button class="tab" data-filter="ch7" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第7章<small><span class="tab-name">その他の論点 · </span><span class="tab-count">55問</span></small></button>
+        <button class="tab" data-filter="ch8" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第8章<small><span class="tab-name">ファイナンス注意ポイント · </span><span class="tab-count">34問</span></small></button>
+        <button class="tab" data-filter="ch9" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第9章<small><span class="tab-name">経営管理論 · </span><span class="tab-count">320問</span></small></button>
+        <button class="tab" data-filter="ch10" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第10章<small><span class="tab-name">経営戦略論 · </span><span class="tab-count">500問</span></small></button>
+        <button class="tab" data-filter="ch11" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第11章<small><span class="tab-name">経営組織論 · </span><span class="tab-count">206問</span></small></button>
+        <button class="tab" data-filter="ch12" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第12章<small><span class="tab-name">技術経営 · </span><span class="tab-count">114問</span></small></button>
+        <button class="tab" data-filter="ch13" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第13章<small><span class="tab-name">経営統制 · </span><span class="tab-count">146問</span></small></button>
+        <button class="tab" data-filter="ch14" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第14章<small><span class="tab-name">竹内試験委員対策 · </span><span class="tab-count">154問</span></small></button>
+        <button class="tab" data-filter="ch15" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第15章<small><span class="tab-name">河合試験委員対策 · </span><span class="tab-count">60問</span></small></button>
+        <button class="tab" data-filter="ch16" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第16章<small><span class="tab-name">若林試験委員対策 · </span><span class="tab-count">20問</span></small></button>
+        <button class="tab" data-filter="ch17" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第17章<small><span class="tab-name">勝又試験委員対策 · </span><span class="tab-count">355問</span></small></button>
+        <button class="tab" data-filter="ch18" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第18章<small><span class="tab-name">経営管理提唱者一覧 · </span><span class="tab-count">342問</span></small></button>
+        <button class="tab" data-filter="ch19" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第19章<small><span class="tab-name">西村試験委員対策 · </span><span class="tab-count">83問</span></small></button>
+        <button class="tab" data-filter="ch20" type="button" aria-pressed="false"><span class="tab-check" aria-hidden="true">✓</span>第20章<small><span class="tab-name">鈴木試験委員対策 · </span><span class="tab-count">160問</span></small></button>
+        <button class="tab active" data-filter="all" type="button" aria-pressed="true">全章<small><span class="tab-name">第1章〜第20章 · </span><span class="tab-count">2,811問</span></small></button>
       </nav>
+      <p class="tabs-hint" id="chapterSelInfo" aria-live="polite">選択中：全章（2,811問）｜章をタップするとその章だけになり、続けて別の章をタップすると複数選択できます</p>
 
       <div class="imp-row" role="group" aria-label="重要性で絞り込む">
         <span class="imp-label">重要性</span>
@@ -3401,7 +3406,7 @@
       // ---- state ----
       // 「覚えた」「苦手」は localStorage に問題IDの配列で保存し、閉じて開き直しても残る。
       // 保存できない環境（プライベートモード等）ではセッション内のみで動作する。
-      var filter = "all"; // ch1 | ch2 | ch3 | ch4 | ch5 | ch6 | ch7 | ch8 | ch9 | ch10 | ch11 | ch12 | ch13 | all
+      var selectedChapters = {}; // chapterKey -> true（複数選択。空＝全章）
       var impFilter = "all"; // all | A | AB | B | C+ | C （過年度生向け重要性での絞り込み）
       var typeFilter = "all"; // 形式（type）での絞り込み。"all" は全形式
       var weakOnly = false; // 「苦手だけ」絞り込み
@@ -3499,6 +3504,7 @@
 
       var els = {
         tabs: document.querySelectorAll(".tab"),
+        chapterSelInfo: document.getElementById("chapterSelInfo"),
         impChips: document.querySelectorAll(".imp-chip"),
         impBadge: document.getElementById("impBadge"),
         doneTitle: document.getElementById("doneTitle"),
@@ -3586,10 +3592,40 @@
         if(!searchQuery) return true;
         return (q.question+" "+q.answer).toLowerCase().indexOf(searchQuery)!==-1;
       }
-      // 章・重要性・形式・苦手だけ・ブックマークのみ・除外・検索はすべてANDで組み合わせる
+      function selectedChapterKeys(){
+        var keys = [];
+        for(var i=0;i<els.tabs.length;i++){
+          var k = els.tabs[i].getAttribute("data-filter");
+          if(k!=="all" && selectedChapters[k]) keys.push(k);
+        }
+        return keys;
+      }
+      function chapterMatch(q){
+        var keys = selectedChapterKeys();
+        return keys.length===0 || !!selectedChapters[q.chapterKey];
+      }
+      function syncChapterTabs(){
+        var keys = selectedChapterKeys();
+        var labels = [];
+        for(var i=0;i<els.tabs.length;i++){
+          var btn = els.tabs[i];
+          var k = btn.getAttribute("data-filter");
+          var on = (k==="all") ? keys.length===0 : !!selectedChapters[k];
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          if(k!=="all" && on){ var m = btn.textContent.match(/第\d+章/); labels.push(m ? m[0] : k); }
+        }
+        if(els.chapterSelInfo){
+          var count = QUESTIONS.filter(chapterMatch).length;
+          var countText = count.toLocaleString("ja-JP");
+          els.chapterSelInfo.textContent = keys.length===0
+            ? "選択中：全章（"+countText+"問）｜章をタップするとその章だけになり、続けて別の章をタップすると複数選択できます"
+            : "選択中："+labels.join("・")+"（合計"+countText+"問）｜タップで追加／解除、「全章」で全章に戻ります";
+        }
+      }
+      // 章（複数選択可）・重要性・形式・苦手だけ・ブックマークのみ・除外・検索はすべてANDで組み合わせる
       function filteredQuestions(){
-        var base = (filter==="all") ? QUESTIONS.slice() : QUESTIONS.filter(function(q){ return q.chapterKey===filter; });
-        return base.filter(impMatch).filter(typeMatch).filter(weakMatch).filter(bookmarkMatch).filter(excludedMatch).filter(searchMatch);
+        return QUESTIONS.filter(chapterMatch).filter(impMatch).filter(typeMatch).filter(weakMatch).filter(bookmarkMatch).filter(excludedMatch).filter(searchMatch);
       }
       function shuffleArray(arr){
         var a = arr.slice();
@@ -3856,13 +3892,23 @@
         buildDeck(null);
       }
       function setFilter(f){
-        filter=f;
+        if(f==="all"){
+          selectedChapters = {};
+        } else if(selectedChapters[f]){
+          delete selectedChapters[f];
+        } else {
+          selectedChapters[f] = true;
+        }
+        // 選択が0章（最後の1章を解除）または全章ぶん選んだら「全章」に戻す
+        var chapterTabCount = 0;
+        for(var i=0;i<els.tabs.length;i++){
+          if(els.tabs[i].getAttribute("data-filter")!=="all") chapterTabCount++;
+        }
+        if(selectedChapterKeys().length>=chapterTabCount) selectedChapters = {};
         jumpTargetId=null;
         idx=0;
         answerShown=false;
-        for(var i=0;i<els.tabs.length;i++){
-          els.tabs[i].classList.toggle("active", els.tabs[i].getAttribute("data-filter")===f);
-        }
+        syncChapterTabs();
         buildDeck(null);
       }
       function setImpFilter(f){
@@ -4281,6 +4327,7 @@
       });
 
       // init
+      syncChapterTabs();
       buildTypeChips();
       buildDeck(null);
     </script>
